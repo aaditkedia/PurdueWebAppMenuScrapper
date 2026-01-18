@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purdue Dining Hall Menu - Nutrition Rankings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍽️ Purdue Dining Hall Menu</h1>
+            <p class="subtitle">Find the best nutrition options for your meal</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="datePicker">Date:</label>
+                <input type="date" id="datePicker" />
+            </div>
+            
+            <div class="control-group">
+                <label for="mealSelect">Meal:</label>
+                <select id="mealSelect">
+                    <option value="">All Meals</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Brunch">Brunch</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Late Lunch">Late Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="courtSelect">Dining Hall:</label>
+                <select id="courtSelect">
+                    <option value="">All Dining Halls</option>
+                    <option value="Wiley">Wiley</option>
+                    <option value="Earhart">Earhart</option>
+                    <option value="Hillenbrand">Hillenbrand</option>
+                    <option value="Windsor">Windsor</option>
+                    <option value="Ford">Ford</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="sortSelect">Sort By:</label>
+                <select id="sortSelect">
+                    <option value="calories">Lowest Calories</option>
+                    <option value="real_food">Real Food (Lowest Calories)</option>
+                    <option value="protein_fat_ratio">Best Diet Score (Protein/(Fat+Carbs×0.25))</option>
+                </select>
+            </div>
+            
+            <button id="loadBtn" class="btn-primary">Load Menu</button>
+        </div>
+
+        <div id="loadingIndicator" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading menu data...</p>
+        </div>
+
+        <div id="errorMessage" class="error hidden"></div>
+
+        <div id="stats" class="stats hidden">
+            <div class="stat-card">
+                <div class="stat-value" id="totalItems">0</div>
+                <div class="stat-label">Total Items</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgCalories">0</div>
+                <div class="stat-label">Avg Calories</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="showingItems">0</div>
+                <div class="stat-label">Showing</div>
+            </div>
+        </div>
+
+        <div id="menuResults" class="results hidden">
+            <div class="results-header">
+                <h2>Menu Items</h2>
+                <div class="results-actions">
+                    <input type="text" id="searchInput" placeholder="Search items..." />
+                    <label>
+                        <input type="checkbox" id="showRealFoodOnly" />
+                        Real Food Only
+                    </label>
+                </div>
+            </div>
+            
+            <div class="nutrition-filters">
+                <div class="filters-header">
+                    <h3>Filter by Nutrition Facts</h3>
+                    <button id="clearFiltersBtn" class="btn-secondary">Clear All Filters</button>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-item">
+                        <label>Calories (min):</label>
+                        <input type="number" id="filterCaloriesMin" placeholder="Min" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Calories (max):</label>
+                        <input type="number" id="filterCaloriesMax" placeholder="Max" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Protein (min):</label>
+                        <input type="number" id="filterProteinMin" placeholder="Min" step="0.1" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Total Fat (max):</label>
+                        <input type="number" id="filterFatMax" placeholder="Max" step="0.1" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Carbs (max):</label>
+                        <input type="number" id="filterCarbsMax" placeholder="Max" step="0.1" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Fiber (min):</label>
+                        <input type="number" id="filterFiberMin" placeholder="Min" step="0.1" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Sodium (max):</label>
+                        <input type="number" id="filterSodiumMax" placeholder="Max" step="0.1" />
+                    </div>
+                    <div class="filter-item">
+                        <label>Cholesterol (max):</label>
+                        <input type="number" id="filterCholesterolMax" placeholder="Max" step="0.1" />
+                    </div>
+                </div>
+            </div>
+            
+            <div id="menuList" class="menu-list"></div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
