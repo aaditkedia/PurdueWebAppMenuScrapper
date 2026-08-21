@@ -22,8 +22,8 @@ MEAL_TIMES = [
 ]
 
 # Paths for debug output
-DEBUG_JSON_PATH = Path(r"C:\Users\aadit\Desktop\Purdue\CodeProjects\WescraperMenuScript\debug_json")
-DEBUG_HTML_PATH = Path(r"C:\Users\aadit\Desktop\Purdue\CodeProjects\WescraperMenuScript\debug_html")
+DEBUG_JSON_PATH = Path(r"C:\Users\aadit\Desktop\Purdue\Code\tools\web-scrapers\WescraperMenuScript\debug_json")
+DEBUG_HTML_PATH = Path(r"C:\Users\aadit\Desktop\Purdue\Code\tools\web-scrapers\WescraperMenuScript\debug_html")
 
 # The specific nutrition fields we want to capture
 NUTRITION_FIELDS = [
